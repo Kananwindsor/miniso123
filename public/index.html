@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MINISO Inspection Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#E63946">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MINISO Inspect">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="stylesheet" href="/styles.css">
+<style>/* see styles.css */</style>
+</head>
+<body>
+<!-- LOGIN -->
+<div id="login-overlay" class="login-overlay">
+  <div class="login-box">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+      <div class="sb-ico" style="width:36px;height:36px"><i class="ti ti-building-store"></i></div>
+      <div><div style="font-size:14px;font-weight:800">MINISO</div><div style="font-size:10px;color:var(--text3)">Inspection System</div></div>
+      <button id="lang-btn" onclick="toggleLang()" style="margin-left:auto;padding:4px 10px;border-radius:5px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text2)">中/EN</button>
+    </div>
+    <h2 id="login-title">Sign In</h2>
+    <p id="login-desc">Multi-client login with real-time sync and audit trail.</p>
+    <div class="fg"><label class="fl" id="lbl-user">Username</label><input id="l-user" class="fc" value="admin" autocomplete="username"></div>
+    <div class="fg"><label class="fl" id="lbl-pass">Password</label><input id="l-pass" type="password" class="fc" value="miniso123" autocomplete="current-password"></div>
+    <div style="margin-top:4px"><button class="btn bp2" style="width:100%;justify-content:center" onclick="doLogin()" id="login-btn">Log In</button></div>
+    <div id="login-msg" style="color:var(--red);font-size:12px;margin-top:8px;min-height:18px"></div>
+  </div>
+</div>
+
+<div class="shell" id="app-shell" style="display:none">
+
+<aside class="sb">
+  <div class="sb-hd">
+    <div class="sb-ico"><i class="ti ti-building-store"></i></div>
+    <div><div class="sb-name">MINISO</div><div class="sb-sub">Inspection Form</div></div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Main</div>
+    <div class="ni active" onclick="nav('dash')"><div class="ico"><i class="ti ti-layout-dashboard"></i></div>Dashboard</div>
+    <div class="ni" onclick="nav('inspect')"><div class="ico"><i class="ti ti-clipboard-check"></i></div>New Inspection</div>
+    <div class="ni" onclick="nav('records')"><div class="ico"><i class="ti ti-history"></i></div>Records</div>
+    <div class="ni" onclick="nav('report')"><div class="ico"><i class="ti ti-file-analytics"></i></div>Monthly Report</div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Management</div>
+    <div class="ni" onclick="nav('fix')"><div class="ico"><i class="ti ti-tool"></i></div>Corrective Actions</div>
+    <div class="ni" onclick="nav('stores')"><div class="ico"><i class="ti ti-map-pin"></i></div>Store Management</div>
+    <div class="ni" onclick="nav('notice')"><div class="ico"><i class="ti ti-speakerphone"></i></div>Announcements</div>
+  </div>
+  <div class="sb-sec" id="admin-sec">
+    <div class="sb-lbl">Admin</div>
+    <div class="ni" onclick="nav('users')"><div class="ico"><i class="ti ti-users-group"></i></div>Accounts</div>
+    <div class="ni" onclick="nav('audit')"><div class="ico"><i class="ti ti-history"></i></div>Audit Trail</div>
+  </div>
+  <div class="sb-ft">
+    <div class="sb-ft-btn" onclick="toggleLang()"><i class="ti ti-language" style="color:var(--blue)"></i><span id="lang-label">中/EN</span></div>
+    <div class="sb-ft-btn" onclick="doLogout()"><i class="ti ti-logout" style="color:var(--red)"></i>Log Out</div>
+  </div>
+</aside>
+
+<div class="main">
+  <header class="tb">
+    <div class="tb-title" id="tb-t">Dashboard</div>
+    <div class="role-chip"><span class="sync-dot on" id="sync-dot"></span><i class="ti ti-user-circle" style="color:var(--accent)"></i><span id="user-chip">—</span></div>
+    <button class="tb-btn" onclick="window.print()"><i class="ti ti-printer"></i>Print</button>
+  </header>
+  <div class="cnt">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dash">
+      <div class="g4" style="margin-bottom:14px">
+        <div class="mc"><div class="mc-ico b"><i class="ti ti-building-store"></i></div><div><div class="mc-v" id="d-total">59</div><div class="mc-l">Total Stores</div></div></div>
+        <div class="mc"><div class="mc-ico t"><i class="ti ti-clipboard-check"></i></div><div><div class="mc-v" id="d-count">0</div><div class="mc-l">Inspections This Month</div></div></div>
+        <div class="mc"><div class="mc-ico g"><i class="ti ti-chart-bar"></i></div><div><div class="mc-v" id="d-avg">—</div><div class="mc-l">Monthly Avg Score</div></div></div>
+        <div class="mc"><div class="mc-ico r"><i class="ti ti-alert-triangle"></i></div><div><div class="mc-v" id="d-fix">0</div><div class="mc-l">Pending Actions</div></div></div>
+      </div>
+      <div class="g2" style="margin-bottom:14px">
+        <div class="card" style="margin-bottom:0"><div class="ch"><div class="ct"><div class="ci" style="background:var(--amber-lt);color:var(--amber)"><i class="ti ti-trophy"></i></div>This Month Rankings</div></div><div id="d-rank"><div class="es"><i class="ti ti-clipboard-off"></i><p>No records yet</p></div></div></div>
+        <div class="card" style="margin-bottom:0"><div class="ch"><div class="ct"><div class="ci" style="background:var(--blue-lt);color:var(--blue)"><i class="ti ti-chart-bar"></i></div>Avg Score by Category</div></div><div id="d-cats"><div class="es"><i class="ti ti-chart-bar"></i><p>No data yet</p></div></div></div>
+      </div>
+      <div class="card"><div class="ch"><div class="ct"><div class="ci" style="background:var(--red-lt);color:var(--red)"><i class="ti ti-flame"></i></div>Top 10 Frequent Issues</div></div><div id="d-issues"><div class="es"><i class="ti ti-checks"></i><p>No data yet</p></div></div></div>
+    </div>
+
+    <!-- NEW INSPECTION -->
+    <div class="page" id="page-inspect">
+      <div class="card">
+        <div class="ch"><div class="ct"><div class="ci" style="background:var(--teal-lt);color:var(--teal)"><i class="ti ti-map-pin"></i></div>Inspection Details</div></div>
+        <div class="g3">
+          <div class="fg"><label class="fl">Store</label><select id="s-store" class="fc"></select></div>
+          <div class="fg"><label class="fl">Date</label><input type="date" id="s-date" class="fc"></div>
+          <div class="fg"><label class="fl">Type</label><select id="s-type" class="fc"><option>Routine</option><option>Special</option><option>Surprise</option></select></div>
+          <div class="fg"><label class="fl">Inspector</label><input type="text" id="s-insp" class="fc" placeholder="Inspector name"></div>
+          <div class="fg"><label class="fl">Arrival</label><input type="text" id="s-arr" class="fc" placeholder="e.g. 10:30"></div>
+          <div class="fg"><label class="fl">Departure</label><input type="text" id="s-dep" class="fc" placeholder="e.g. 12:00"></div>
+        </div>
+      </div>
+      <div id="inspect-body"></div>
+      <div class="card">
+        <div class="ch"><div class="ct"><div class="ci" style="background:var(--purple-lt);color:var(--purple)"><i class="ti ti-message-circle"></i></div>Summary</div><div class="lsw">Score <span class="lsv" id="live-score">0</span><span style="font-size:11px;color:var(--text3)">/100</span></div></div>
+        <div class="g2">
+          <div class="fg"><label class="fl">Main Issues</label><textarea id="s-issues" class="fc" placeholder="Summarise issues..."></textarea></div>
+          <div class="fg"><label class="fl">Corrective Actions</label><textarea id="s-actions" class="fc" placeholder="Recommended actions..."></textarea></div>
+        </div>
+        <div class="br2"><button class="btn bp2" onclick="submitInsp()"><i class="ti ti-device-floppy"></i>Submit</button><button class="btn bo" onclick="resetInsp()"><i class="ti ti-refresh"></i>Reset</button></div>
+      </div>
+    </div>
+
+    <!-- RECORDS -->
+    <div class="page" id="page-records">
+      <div class="card">
+        <div class="ch" style="margin-bottom:10px"><div class="ct"><div class="ci" style="background:var(--blue-lt);color:var(--blue)"><i class="ti ti-filter"></i></div>Filter</div><button class="btn bs bsm" onclick="exportCSV()"><i class="ti ti-download"></i>Export CSV</button></div>
+        <div class="fr2">
+          <div class="fg"><label class="fl">Store</label><select id="f-store" onchange="renderRec()" class="fc"><option value="">All Stores</option></select></div>
+          <div class="fg"><label class="fl">Region</label><select id="f-area" onchange="renderRec()" class="fc"><option value="">All Regions</option><option>D3</option><option>D2</option><option>AD</option><option>OMAN</option></select></div>
+          <div class="fg"><label class="fl">Month</label><select id="f-month" onchange="renderRec()" class="fc"><option value="">All Months</option></select></div>
+          <div class="fg"><label class="fl">Type</label><select id="f-type" onchange="renderRec()" class="fc"><option value="">All Types</option><option>Routine</option><option>Special</option><option>Surprise</option></select></div>
+          <div class="fg"><label class="fl">Score</label><select id="f-score" onchange="renderRec()" class="fc"><option value="">All</option><option value="90">&ge;90 Excellent</option><option value="80">80-89 Good</option><option value="70">70-79 Pass</option><option value="0">&lt;70 Fail</option></select></div>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden"><div class="tw"><table><thead><tr><th>Store</th><th>Region</th><th>Date</th><th>Type</th><th>Inspector</th><th>Score</th><th>Issues</th><th>Actions</th></tr></thead><tbody id="rec-body"><tr><td colspan="8"><div class="es"><i class="ti ti-clipboard-off"></i><p>No records</p></div></td></tr></tbody></table></div></div>
+      <div class="ip" id="rec-edit-panel"><div class="iph"><i class="ti ti-pencil"></i><span id="rec-edit-label">Edit Record</span></div><div class="g2"><div class="fg"><label class="fl">Date</label><input type="date" id="er-date" class="fc"></div><div class="fg"><label class="fl">Type</label><select id="er-type" class="fc"><option>Routine</option><option>Special</option><option>Surprise</option></select></div><div class="fg"><label class="fl">Inspector</label><input type="text" id="er-insp" class="fc"></div><div class="fg"><label class="fl">Score (0-100)</label><input type="text" id="er-score" class="fc"></div></div><div class="fg"><label class="fl">Main Issues</label><textarea id="er-issues" class="fc" rows="2"></textarea></div><div class="fg"><label class="fl">Actions</label><textarea id="er-actions" class="fc" rows="2"></textarea></div><div class="br2"><button class="btn bs bsm" onclick="saveRec()"><i class="ti ti-device-floppy"></i>Save</button><button class="btn bo bsm" onclick="closePanels()"><i class="ti ti-x"></i>Cancel</button><button class="btn bdg bsm" style="margin-left:auto" onclick="deleteRec()"><i class="ti ti-trash"></i>Delete</button></div></div>
+      <div class="dc" id="rec-detail-panel" style="display:none"><div class="dch"><div style="font-size:13.5px;font-weight:700" id="rec-detail-title">Detail</div><button class="btn bo bxs" onclick="document.getElementById('rec-detail-panel').style.display='none'"><i class="ti ti-x"></i></button></div><div id="rec-detail-body"></div></div>
+    </div>
+
+    <!-- REPORT -->
+    <div class="page" id="page-report">
+      <div class="card"><div class="ch" style="margin-bottom:10px"><div class="ct"><div class="ci" style="background:var(--purple-lt);color:var(--purple)"><i class="ti ti-calendar"></i></div>Report Parameters</div><button class="btn bp2 bsm" onclick="window.print()"><i class="ti ti-printer"></i>Print</button></div><div class="fr2"><div class="fg"><label class="fl">Month</label><select id="r-month" onchange="renderReport()" class="fc"></select></div><div class="fg"><label class="fl">Region</label><select id="r-area" onchange="renderReport()" class="fc"><option value="">All Regions</option><option>D3</option><option>D2</option><option>AD</option><option>OMAN</option></select></div></div></div>
+      <div id="rpt-body"></div>
+    </div>
+
+    <!-- CORRECTIVE ACTIONS -->
+    <div class="page" id="page-fix">
+      <div class="card" id="fix-admin-add"><div class="ch"><div class="ct"><div class="ci" style="background:var(--red-lt);color:var(--red)"><i class="ti ti-plus"></i></div>Assign Action</div></div><div class="g2"><div class="fg"><label class="fl">Store</label><select id="fix-store" class="fc"><option value="">-- Select Store --</option></select></div><div class="fg"><label class="fl">Category</label><select id="fix-cat" class="fc"><option value="">-- Select Category --</option></select></div><div class="fg" style="grid-column:1/-1"><label class="fl">Issue Description</label><textarea id="fix-desc" class="fc" placeholder="Describe the issue..."></textarea></div><div class="fg"><label class="fl">Due Date</label><input type="date" id="fix-due" class="fc"></div><div class="fg"><label class="fl">Priority</label><select id="fix-prio" class="fc"><option value="high">High</option><option value="mid" selected>Medium</option><option value="low">Low</option></select></div></div><div class="br2"><button class="btn bp2" onclick="addFix()"><i class="ti ti-send"></i>Assign</button></div></div>
+      <div class="card"><div class="ch" style="margin-bottom:10px"><div class="ct"><div class="ci" style="background:var(--teal-lt);color:var(--teal)"><i class="ti ti-list-check"></i></div>Action List</div><div style="display:flex;gap:7px"><select id="fix-f-status" onchange="renderFix()" class="fc" style="width:auto;font-size:12px;padding:5px 9px"><option value="">All Status</option><option value="pending">Pending</option><option value="verify">Awaiting</option><option value="done">Completed</option></select><select id="fix-f-prio" onchange="renderFix()" class="fc" style="width:auto;font-size:12px;padding:5px 9px"><option value="">All Priority</option><option value="high">High</option><option value="mid">Medium</option><option value="low">Low</option></select></div></div><div id="fix-list"><div class="es"><i class="ti ti-tool"></i><p>No actions yet</p></div></div></div>
+      <div class="ip" id="fix-edit-panel"><div class="iph"><i class="ti ti-pencil"></i>Edit Action</div><div class="fg"><label class="fl">Description</label><textarea id="ef-desc" class="fc" rows="3"></textarea></div><div class="g3"><div class="fg"><label class="fl">Priority</label><select id="ef-prio" class="fc"><option value="high">High</option><option value="mid">Medium</option><option value="low">Low</option></select></div><div class="fg"><label class="fl">Status</label><select id="ef-status" class="fc"><option value="pending">Pending</option><option value="verify">Awaiting</option><option value="done">Completed</option></select></div><div class="fg"><label class="fl">Due Date</label><input type="date" id="ef-due" class="fc"></div></div><div class="br2"><button class="btn bs bsm" onclick="saveFix()"><i class="ti ti-device-floppy"></i>Save</button><button class="btn bo bsm" onclick="closePanels()"><i class="ti ti-x"></i>Cancel</button><button class="btn bdg bsm" style="margin-left:auto" onclick="deleteFix()"><i class="ti ti-trash"></i>Delete</button></div></div>
+    </div>
+
+    <!-- STORES -->
+    <div class="page" id="page-stores">
+      <div class="card"><div class="ch" style="margin-bottom:10px"><div class="ct"><div class="ci" style="background:var(--green-lt);color:var(--green)"><i class="ti ti-filter"></i></div>Filter Stores</div><button class="btn bw bsm" onclick="toggleAddStore()"><i class="ti ti-plus"></i>Add Store</button></div><div class="fr2"><div class="fg"><label class="fl">Region</label><select id="st-area" onchange="renderStores()" class="fc"><option value="">All Regions</option><option>D3</option><option>D2</option><option>AD</option><option>OMAN</option></select></div><div class="fg"><label class="fl">District</label><select id="st-dist" onchange="renderStores()" class="fc"><option value="">All Districts</option></select></div><div class="fg"><label class="fl">Level</label><select id="st-level" onchange="renderStores()" class="fc"><option value="">All Levels</option><option>A</option><option>B</option><option>C</option><option>D</option></select></div><div class="fg"><label class="fl">Search</label><input type="text" id="st-search" onkeyup="renderStores()" class="fc" placeholder="Store name..."></div></div></div>
+      <div class="ip" id="add-store-panel"><div class="iph"><i class="ti ti-plus"></i>Add New Store</div><div class="g3"><div class="fg" style="grid-column:1/-1"><label class="fl">Store Name</label><input type="text" id="ns-name" class="fc" placeholder="e.g. DUBAI OUTLET MALL"></div><div class="fg"><label class="fl">Nickname</label><input type="text" id="ns-nick" class="fc"></div><div class="fg"><label class="fl">Store ID</label><input type="text" id="ns-id" class="fc" placeholder="007999"></div><div class="fg"><label class="fl">Region</label><select id="ns-area" class="fc"><option>D3</option><option>D2</option><option>AD</option><option>OMAN</option></select></div><div class="fg"><label class="fl">District</label><input type="text" id="ns-dist" class="fc" placeholder="e.g. Dubai"></div><div class="fg"><label class="fl">Level</label><select id="ns-lv" class="fc"><option>A</option><option>B</option><option selected>C</option><option>D</option></select></div></div><div class="br2"><button class="btn bs bsm" onclick="saveNewStore()"><i class="ti ti-device-floppy"></i>Save</button><button class="btn bo bsm" onclick="document.getElementById('add-store-panel').classList.remove('show')"><i class="ti ti-x"></i>Cancel</button></div></div>
+      <div class="ga" id="stores-grid"></div>
+      <div class="ip" id="store-edit-panel"><div class="iph"><i class="ti ti-pencil"></i><span id="store-edit-label">Edit Store</span></div><div class="g3"><div class="fg" style="grid-column:1/-1"><label class="fl">Store Name</label><input type="text" id="es-name" class="fc"></div><div class="fg"><label class="fl">Nickname</label><input type="text" id="es-nick" class="fc"></div><div class="fg"><label class="fl">Store ID</label><input type="text" id="es-id" class="fc"></div><div class="fg"><label class="fl">Region</label><select id="es-area" class="fc"><option>D3</option><option>D2</option><option>AD</option><option>OMAN</option></select></div><div class="fg"><label class="fl">District</label><input type="text" id="es-dist" class="fc"></div><div class="fg"><label class="fl">Level</label><select id="es-lv" class="fc"><option>A</option><option>B</option><option>C</option><option>D</option></select></div></div><div class="br2"><button class="btn bs bsm" onclick="saveStoreEdit()"><i class="ti ti-device-floppy"></i>Save</button><button class="btn bo bsm" onclick="closePanels()"><i class="ti ti-x"></i>Cancel</button><button class="btn bdg bsm" style="margin-left:auto" onclick="deleteStore()"><i class="ti ti-trash"></i>Delete</button></div></div>
+      <div class="dc" id="store-detail-panel" style="display:none"><div class="dch"><div style="font-size:13.5px;font-weight:700" id="store-detail-title">Store Detail</div><button class="btn bo bxs" onclick="document.getElementById('store-detail-panel').style.display='none'"><i class="ti ti-x"></i></button></div><div id="store-detail-body"></div></div>
+    </div>
+
+    <!-- ANNOUNCEMENTS -->
+    <div class="page" id="page-notice">
+      <div class="card" id="notice-add-card"><div class="ch"><div class="ct"><div class="ci" style="background:var(--pink-lt);color:var(--pink)"><i class="ti ti-speakerphone"></i></div>Post Announcement</div></div><div class="g2"><div class="fg" style="grid-column:1/-1"><label class="fl">Title</label><input type="text" id="n-title" class="fc" placeholder="Announcement title"></div><div class="fg"><label class="fl">Type</label><select id="n-type" class="fc"><option>Promotion</option><option>Display Update</option><option>Staff Management</option><option>Safety Notice</option><option>Other</option></select></div><div class="fg"><label class="fl">Target Region</label><select id="n-area" class="fc"><option value="">All Regions</option><option>D3</option><option>D2</option><option>AD</option><option>OMAN</option></select></div><div class="fg" style="grid-column:1/-1"><label class="fl">Content</label><textarea id="n-body" class="fc" rows="3" placeholder="Announcement content..."></textarea></div></div><div class="br2"><button class="btn bp2" onclick="addNotice()"><i class="ti ti-send"></i>Post</button></div></div>
+      <div class="card"><div class="ch" style="margin-bottom:10px"><div class="ct"><div class="ci" style="background:var(--pink-lt);color:var(--pink)"><i class="ti ti-list"></i></div>Announcement List</div><div style="display:flex;gap:7px"><select id="nf-type" onchange="renderNotice()" class="fc" style="width:auto;font-size:12px;padding:5px 9px"><option value="">All Types</option><option>Promotion</option><option>Display Update</option><option>Staff Management</option><option>Safety Notice</option><option>Other</option></select><select id="nf-area" onchange="renderNotice()" class="fc" style="width:auto;font-size:12px;padding:5px 9px"><option value="">All Regions</option><option>D3</option><option>D2</option><option>AD</option><option>OMAN</option></select></div></div><div id="notice-list"><div class="es"><i class="ti ti-speakerphone"></i><p>No announcements</p></div></div></div>
+      <div class="ip" id="notice-edit-panel"><div class="iph"><i class="ti ti-pencil"></i>Edit Announcement</div><div class="g2"><div class="fg" style="grid-column:1/-1"><label class="fl">Title</label><input type="text" id="en-title" class="fc"></div><div class="fg"><label class="fl">Type</label><select id="en-type" class="fc"><option>Promotion</option><option>Display Update</option><option>Staff Management</option><option>Safety Notice</option><option>Other</option></select></div><div class="fg"><label class="fl">Region</label><select id="en-area" class="fc"><option value="">All Regions</option><option>D3</option><option>D2</option><option>AD</option><option>OMAN</option></select></div><div class="fg" style="grid-column:1/-1"><label class="fl">Content</label><textarea id="en-body" class="fc" rows="4"></textarea></div></div><div class="br2"><button class="btn bs bsm" onclick="saveNotice()"><i class="ti ti-device-floppy"></i>Save</button><button class="btn bo bsm" onclick="closePanels()"><i class="ti ti-x"></i>Cancel</button><button class="btn bdg bsm" style="margin-left:auto" onclick="deleteNoticeEdit()"><i class="ti ti-trash"></i>Delete</button></div></div>
+    </div>
+
+  </div><!-- /cnt -->
+
+    <!-- ACCOUNTS (HQ only) -->
+    <div class="page" id="page-users">
+      <div class="g2">
+        <div class="card" style="margin-bottom:0"><div class="ch"><div class="ct"><div class="ci" style="background:var(--blue-lt);color:var(--blue)"><i class="ti ti-users-group"></i></div>Account List</div></div><div id="users-list"></div></div>
+        <div class="card" style="margin-bottom:0"><div class="ch"><div class="ct"><div class="ci" style="background:var(--green-lt);color:var(--green)"><i class="ti ti-user-plus"></i></div>Create Account</div></div>
+          <div class="fg"><label class="fl">Name</label><input id="nu-name" class="fc" placeholder="Full name"></div>
+          <div class="fg"><label class="fl">Username</label><input id="nu-user" class="fc" placeholder="login_name"></div>
+          <div class="fg"><label class="fl">Password</label><input id="nu-pass" type="password" class="fc"></div>
+          <div class="fg"><label class="fl">Role</label><select id="nu-role" class="fc"><option value="store_manager">Store Manager</option><option value="inspector" selected>Inspector</option><option value="regional">Area Manager</option><option value="headquarters">HQ Admin</option></select></div>
+          <div class="fg"><label class="fl">Regions (comma separated)</label><input id="nu-regions" class="fc" placeholder="D3,D2,AD,OMAN"></div>
+          <div class="fg"><label class="fl">Store IDs (comma separated, for Store Manager)</label><input id="nu-stores" class="fc" placeholder="006128,004279"></div>
+          <div class="br2"><button class="btn bp2" onclick="createUser()"><i class="ti ti-user-plus"></i>Create</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIT TRAIL -->
+    <div class="page" id="page-audit">
+      <div class="card"><div class="ch" style="margin-bottom:10px"><div class="ct"><div class="ci" style="background:var(--purple-lt);color:var(--purple)"><i class="ti ti-history"></i></div>Activity Log</div></div>
+        <div class="tw"><table><thead><tr><th>Time</th><th>User</th><th>Role</th><th>Action</th><th>Target</th><th>Detail</th><th>IP</th><th>Device</th></tr></thead><tbody id="audit-body"><tr><td colspan="8"><div class="es"><i class="ti ti-history"></i><p>No activity</p></div></td></tr></tbody></table></div>
+      </div>
+    </div>
+
+</div><!-- /cnt2 -->
+</div><!-- /main -->
+</div><!-- /shell -->
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{})</script>
+</body>
+</html>
